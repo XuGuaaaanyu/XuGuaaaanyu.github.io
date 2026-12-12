@@ -1,10 +1,10 @@
 ---
 title: "Dexterous In-Hand Object Reorientation"
 date: 2026-09-15
-homepage: true
+homepage: false
 # link: "https://dexorient.github.io/"
 excerpt: 'A proprioceptive framework for precise, command-guided reorientation of objects in a dexterous hand.'
-#venue: 'ICRA 2027 (under review)'
+venue: "ME4500J: Design and Manufacturing, III (SJTU)"
 header:
   teaser: /images/dexorient/teaser.mp4
 # authors: ["Haobo Fang†", "Guanyu Xu†", "Keyuan Hu", "Jiarui Gu", "Junping Li", "Dongyuan Zhang", "Hesheng Wang*"]
