@@ -1,4 +1,4 @@
- \documentclass[12pt,letterpaper]{article}
+ \documentclass[11pt,letterpaper]{article}
 
 % Package imports
 \usepackage{latexsym}
@@ -68,8 +68,8 @@
 
 % Section formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+  \vspace{-4pt}\raggedright\large
+}{}{0em}{\MakeUppercase}[\color{black}\titlerule \vspace{-7pt}]
 \titlespacing*{\section}{0pt}{2.2ex}{1.6ex}
 
 % Custom commands
@@ -91,16 +91,29 @@
 \vspace{0.5mm}\item
     \begin{tabular*}{0.98\linewidth}[t]{l@{\extracolsep{\fill}}r}
         \textbf{#1} & \textit{\footnotesize{#5}} \\
-        {\small{\textit{#3}}\hspace{1em}\small{#4}} & \footnotesize{#2}\\
+        {\textit{#3}\hspace{1em}\small{#4}} & \footnotesize{#2}\\
     \end{tabular*}
     \vspace{-2.4mm}
 }
 
-\newcommand{\resumeProject}[4]{
+% Experience entry (a role, parsed by ATS as a job):
+% \resumeExperience{Role}{Organization}{Dates}{Role in project $\cdot$ Project name\projlinks{..}{..}}{Location}
+\newcommand{\resumeExperience}[5]{
 \vspace{0.5mm}\item
     \begin{tabular*}{0.98\linewidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1} & \textit{\footnotesize{#3}} \\
-        \footnotesize{\textit{#2}} & \small{#4}
+        \textbf{#1} -- #2 & \textit{\footnotesize{#3}} \\
+        \small{\textit{#4}} & \footnotesize{#5}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+% Project entry:
+% \resumeProject{Project name\projlinks{..}{..}}{Dates}{Role $\cdot$ Course or organization}
+\newcommand{\resumeProject}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\linewidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#2}} \\
+        \small{\textit{#3}} &
     \end{tabular*}
     \vspace{-2.4mm}
 }
@@ -119,11 +132,16 @@
 \renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=3mm]}
-\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+% Compact body-text list (Teaching, Honors, Skills): same spacing as the project bullets
+\newcommand{\resumeCompactListStart}{\vspace{1mm}\begin{itemize}[leftmargin=*,labelsep=3mm,itemsep=0.5mm,parsep=2pt]}
+% Compact item with a right-aligned date, in line with the dates of the entries above: \resumeDatedItem{Text}{Date}
+\newcommand{\resumeDatedItem}[2]{\item #1\hfill\textit{\footnotesize{#2}}\hspace{0.02\linewidth}\null}
+% Equal-contribution mark for author names
+\newcommand{\eqcontrib}{\textsuperscript{\textdagger}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=3mm,itemsep=0.5mm]}
 
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-1mm}}
-\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-1mm}}
+\newcommand{\resumeCompactListEnd}{\end{itemize}\vspace{-1mm}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1mm}}
 \newcommand{\cvsection}[1]{%
 \vspace{2mm}
@@ -139,10 +157,13 @@
 
 % Commands for icon sizing and positioning
 \newcommand{\socialicon}[1]{\raisebox{-0.02em}{\resizebox{!}{0.8em}{#1}}}
-% Project links: \projlinks{YouTube URL}{GitHub URL}; an empty URL hides its icon
-\newcommand{\projlinks}[2]{%
-  \if\relax\detokenize{#1}\relax\else\hspace{0.5em}\href{#1}{\textcolor{black}{\socialicon{\faYoutube}}}\fi
-  \if\relax\detokenize{#2}\relax\else\hspace{0.4em}\href{#2}{\textcolor{black}{\socialicon{\faGithub}}}\fi
+% Header icon: page N of header_icons.pdf (outlines only, no font), so ATS text extraction never sees a glyph
+\newcommand{\contacticon}[1]{\raisebox{-0.02em}{\includegraphics[page=#1,height=0.8em]{header_icons.pdf}}\hspace{0.35em}}
+% Project links as text: \projlinks[Website URL]{Video URL}{Code URL}; an empty URL hides its link
+\newcommand{\projlinks}[3][]{%
+  \if\relax\detokenize{#1}\relax\else\hspace{0.3em}\textnormal{\footnotesize[\href{#1}{Website}]}\fi
+  \if\relax\detokenize{#3}\relax\else\hspace{0.3em}\textnormal{\footnotesize[\href{#3}{Code}]}\fi
+  \if\relax\detokenize{#2}\relax\else\hspace{0.3em}\textnormal{\footnotesize[\href{#2}{Video}]}\fi
 }
 \newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
 
@@ -166,12 +187,15 @@
 {\centering
     {\Huge\textbf{GUANYU XU}}\par
     \vspace{3mm}
-    {\small
-    \mbox{\socialicon{\faPhone*} +1-734-330-1367} \hspace{0.8em}
-    \mbox{\socialicon{\faEnvelope} \href{mailto:xuguanyu@engineering.upenn.edu}{xuguanyu@engineering.upenn.edu}} \hspace{0.8em}
-    \mbox{\socialicon{\faHome} \href{https://xuguaaaanyu.github.io/}{Homepage}} \hspace{0.8em}
-    \mbox{\socialicon{\faGraduationCap} \href{https://scholar.google.com/citations?user=Rl5LyhoAAAAJ}{Scholar}} \hspace{0.8em}
-    \mbox{\socialicon{\faLinkedin} \href{https://www.linkedin.com/in/guanyu-xu-7aa7b932a/}{LinkedIn}}\par
+    % One line; \contacticon keeps the icons out of the extracted text
+    {\small%
+    \newcommand{\contactsep}{\hspace{0.9em}}%
+    \mbox{\contacticon{1}Philadelphia, PA}\contactsep
+    \mbox{\contacticon{2}+1-734-330-1367}\contactsep
+    \mbox{\contacticon{3}\href{mailto:xuguanyu@engineering.upenn.edu}{xuguanyu@engineering.upenn.edu}}\contactsep
+    \mbox{\contacticon{4}\href{https://www.linkedin.com/in/guanyu-xu-7aa7b932a/}{LinkedIn}}\contactsep
+    \mbox{\contacticon{5}\href{https://xuguaaaanyu.github.io/}{Homepage}}\contactsep
+    \mbox{\contacticon{6}\href{https://scholar.google.com/citations?user=Rl5LyhoAAAAJ}{Scholar}}\par
     }
     \vspace{1mm}
 
@@ -184,8 +208,7 @@
 %    }
 %\end{center}
 %\vspace{-6mm}
-    {\small Philadelphia, PA - 19104, United States\par}
-    {\small{Last updated: Oct 1, 2026}\par}
+    {\small{Last updated: Dec 18, 2026}\par}
 }
 \vspace{1mm}
 
@@ -205,11 +228,12 @@
 {}
 {Aug 2024 -- May 2026}
 \par\vspace{1.5mm}{\small\textbf{Coursework:} Advanced Embedded Systems (A), Computer Vision (A), Introduction to Machine Learning (A), Embedded Systems Design (A+), Introduction to Operating Systems (A-), Data Structures and Algorithms (A), Introduction to Computer Organization (A+), Embedded Control Systems (A+), Signals and Systems (A).\par}
+\vspace{-2mm}
 
 \resumeSubheading
 {Shanghai Jiao Tong University}{Shanghai, China}
 {B.E. in Mechanical Engineering}{}{Sep 2022 -- Aug 2026}
-\par\vspace{1.5mm}{\small\textbf{Coursework:} Digital Circuits and Logic Design (A), Introduction to Analog Circuits (A+), Programming and Data Structures (A).\par}
+\par\vspace{1.5mm}{\small\textbf{Coursework:} Digital Circuits and Logic Design (A), Intro to Analog Circuits (A+), Programming and Data Structures (A).\par}
 \vspace{-2mm}
 \resumeSubHeadingListEnd
 
@@ -218,52 +242,103 @@
 % My research interest primarily focuses on \textbf{embodied intelligence and robotics}, with the long-term goal of enabling robots to perform diverse tasks in unstructured human environments. I am particularly interested in unifying robotic foundation models with simulation-based RL to enable agile, generalizable robotic behaviors in the real world. My prior work is grounded in \textbf{full-stack robotic systems}, encompassing expertise in mechanical design and smart manufacturing, embedded and real-time systems, and closed-loop sensorimotor control.
 % }
 
-\section{\textbf{Research Experience}}
+% Legend sits at the right end of the heading line; [Publications] keeps it out of the PDF bookmark
+\section[Publications]{\textbf{Publications}\hfill\NoCaseChange{{\mdseries\small\eqcontrib\,Equal contribution}}}
+\vspace{1mm}
+\begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest=3, itemindent=0em, itemsep=0.5mm, parsep=2pt, label={\textbf{[\arabic*]}}]
+%\item[\textbf{[C.1]}] Your Name, et al. (Year). \href{https://doi.org/XX.XXXX/XXXXXXX.XXXX.XXXXXXX}{\textbf{Title of Conference Paper}}. In \textit{Name of Conference Proceedings}, pp. XX-XX. Publisher. Date, Location. DOI: XX.XXXX/XXXXXXX.XXXX.XXXXXXX
+
+%\item[\textbf{[S.1]}] Your Name, et al. (Year). \textbf{Title of Submitted Paper}. Manuscript submitted for publication in \textit{Journal Name}.
+
+\item[\textbf{[1]}] Huizi Cao, \textbf{\underline{Guanyu Xu}}, Zhixuan Liang, Ming Yin, Jiuxiang Gu, Manling Li, Mengdi Wang, and Shilong Liu, ``Same Space or Not: Benchmarking Spatial Intelligence Through Cross-View Contradictions,'' in \textit{International Conference on Learning Representations (ICLR)}, 2027. \url{https://openreview.net/forum?id=dk5eyrdZPT}
+
+\item[\textbf{[2]}] \textbf{\underline{Guanyu Xu}}\eqcontrib, Jiaqi Wang\eqcontrib, Dezhong Tong, and Xiaonan Huang, ``Highly Deformable Proprioceptive Membrane for Real-Time Three-Dimensional Shape Reconstruction,'' \textit{Advanced Robotics Research}, vol.~2, e70210, 2026. \url{https://doi.org/10.1002/adrr.70210}
+
+\item[\textbf{[3]}] \textbf{\underline{Guanyu Xu}} and Longquan Liu, ``Variable-Radius Wheel,'' China Utility Model Patent CN221698395U, granted 2024. \url{http://epub.cnipa.gov.cn/cred/CN221698395U}
+
+%\item[\textbf{[J.1]}] Author 1, Your Name, Author 3, et al. (Year). \href{https://doi.org/XX.XXXX/XXXXX.XXXX.XXXXXXX}{\textbf{Title of Journal Article}}. \textit{Journal Name}, Vol. XX, Issue X, pp. XXX-XXX. DOI: XX.XXXX/XXXXX.XXXX.XXXXXXX
+\end{enumerate}
+
+\section{\textbf{Experience}}
 \resumeSubHeadingListStart
+
 % DexOrient Project
-\resumeProject
-    {In-Hand Object Reorientation on a Dexterous Robotic Hand\projlinks{}{}}
-    {\href{https://irmv.sjtu.edu.cn/}{\underline{The IRMV Lab}}, Shanghai Jiao Tong University}
+\resumeExperience
+    {Research Intern}
+    {\href{https://irmv.sjtu.edu.cn/}{IRMV Lab}, Shanghai Jiao Tong University}
     {May 2026 -- Sep 2026}
-    {Advisor: Prof. Hesheng Wang}
-\vspace{2mm}
+    {Project Lead $\cdot$ In-Hand Object Reorientation on a Dexterous Robotic Hand\projlinks{}{}}
+    {Shanghai, China}
+\vspace{1.6mm}
 \resumeItemListStart
-    \item Developed a \textbf{proprioception-only} framework for \textbf{precise command-following in-hand reorientation} on a \textbf{16-DoF LEAP Hand}.
-    \item Trained a \textbf{sim-to-real PPO policy in Isaac Lab} with domain randomization, reaching \textbf{100\% hardware success} given ground-truth rotation progress.
-    \item Decoupled \textbf{rotation progress estimation} from \textbf{RMA-style object property adaptation}, raising hardware success from \textbf{44.0\% to 81.0\%}.
-    \item Fine-tuned the estimator via \textbf{on-policy hardware DAgger} on its own closed-loop rollouts, raising success from \textbf{57.5\% to 81.0\%}.
-    \item Robust to \textbf{unseen objects}, \textbf{mid-command mass changes}, and \textbf{external disturbances}.
-    \item \textbf{First-authored paper under review at ICRA 2027.}
-    
+    \item Led a \textbf{dexterous manipulation} project end to end on a 16-DoF LEAP Hand, from simulation to hardware.
+    \item Trained a \textbf{policy using PPO in Isaac Lab} with domain randomization, deployed using proprioception only.
+    \item Collected \textbf{600 real-robot trajectories} with RealSense auto-labeling to train a GRU rotation-progress estimator.
+    \item Raised hardware success from 44.0\% (RMA-style baseline) to 57.5\% by estimating rotation progress separately from object properties, then to \textbf{81.0\%} with one round of on-policy DAgger fine-tuning on the real robot.
+    \item Demonstrated robustness to unseen objects, mid-command mass changes, and external disturbances on hardware.
+    \item Co-first-authored paper under review at \textbf{ICRA 2027}.
 \resumeItemListEnd
 
 % Optical Sensor Project
-\resumeProject
-    {Proprioceptive Membrane for 3D Shape Reconstruction\projlinks{https://www.youtube.com/watch?v=h68orwc2Z1U}{https://github.com/GuanyuXu04/PHAROS/}}
-    {Project Lead $\cdot$ \href{https://soft.robotics.umich.edu/}{\underline{Hybrid Dynamic Robotics Lab}}, University of Michigan}
+\resumeExperience
+    {Research Assistant}
+    {\href{https://soft.robotics.umich.edu/}{Hybrid Dynamic Robotics Lab}, University of Michigan}
     {Jun 2025 -- Apr 2026}
-    {Advisor: Prof. Xiaonan Huang}
-\vspace{2mm}
+    {Project Lead $\cdot$ Proprioceptive Membrane for 3D Shape Reconstruction\projlinks[https://proprioceptive-membrane.github.io/]{https://www.youtube.com/watch?v=h68orwc2Z1U}{https://github.com/GuanyuXu04/PHAROS/}}
+    {Ann Arbor, US}
+\vspace{1.6mm}
 \resumeItemListStart
-    \item \textbf{Led} the design and fabrication of a \textbf{stretchable optical-waveguide membrane} with embedded LEDs, photodiodes, and \textbf{liquid-metal interconnects} that reconstructs its own 3D shape \textbf{without line of sight}.
-    \item Built a \textbf{two-stage PyTorch model}: a \textbf{PointNet autoencoder} learns a shape prior, and an MLP maps \textbf{150-D sparse optical signals} to \textbf{dense 3D point clouds} in \textbf{real time at 90 Hz}.
-    \item Built an automated \textbf{RealSense depth-camera pipeline}, collecting \textbf{340K+ synchronized} sensor/point-cloud training pairs.
-    \item Wrote \textbf{STM32 firmware} for time-multiplexed LED scanning and photodiode sampling, and designed \textbf{flexible PCBs} for the stretchable electronics.
-    \item Achieved \textbf{1.58 mm} error under \textbf{25 mm indentation} (1.88 mm on an unseen indenter shape) and \textbf{1.56 mm} Chamfer distance under \textbf{75\% strain}.
-    \item \textbf{First-authored paper under review at \textit{Advanced Robotics Research}.}
+    \item \textbf{Led the project end to end}, from sensor design and firmware to data collection and real-time inference at 90 Hz.
+    \item Designed and fabricated a stretchable optical-waveguide membrane with embedded LEDs, photodiodes, and liquid-metal interconnects that reconstructs its own 3D shape without line of sight.
+    \item Built and trained an end-to-end reconstruction model in \textbf{PyTorch}, including a PointNet autoencoder that learns a shape prior and an MLP that maps 150-D sparse optical signals to dense 3D point clouds.
+    \item Automated a RealSense depth-camera pipeline, collecting a \textbf{340k+} sensor-point-cloud paired dataset.
+    \item Wrote \textbf{STM32 firmware} for time-multiplexed LED scanning and photodiode sampling; designed flexible PCBs.
+    \item Achieved \textbf{1.58 mm} error at 25 mm indentation (1.88 mm, unseen indenter) and 1.56 mm Chamfer at 75\% strain.
+    \item First-authored paper published in \textbf{\textit{Advanced Robotics Research}}.
 \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{\textbf{Projects}}
+\resumeSubHeadingListStart
 
 % SSoN Benchmark Project
 \resumeProject
-    {Cross-View Spatial Consistency in VLMs}
-    {}
+    {Cross-View Spatial Consistency in VLMs\projlinks[https://sson.aisexam.com/]{}{https://github.com/sson-benchmark/SSoN}}
     {Sep 2026}
-    {Advisor: Prof. Shilong Liu}
-\vspace{2mm}
+    {Core Collaborator}
+\vspace{1.6mm}
 \resumeItemListStart
-    \item Benchmarked \textbf{17 CLIP, ViT, and DINOv2 encoders} as non-VLM baselines; appearance similarity scores only \textbf{16.9--21.7\%} (25\% chance), showing the task needs \textbf{spatial reasoning}.
-    \item \textbf{LoRA fine-tuned Qwen2.5-VL-7B}, raising test accuracy from \textbf{21.9\% to 41.8\%} with \textbf{rationale supervision} vs.\ 33.3\% answer-only.
-    \item \textbf{Manuscript under review at ICLR 2027.}
+    \item Post-trained Qwen2.5-VL-7B via \textbf{LoRA supervised fine-tuning (SFT)} on 2,800 multi-image examples, teaching it to explain the spatial inconsistency across views before giving its answer.
+    \item Raised held-out accuracy from \textbf{21.9\% to 41.8\%}, versus 33.3\% when trained on answers without explanations.
+    \item Benchmarked 17 vision encoders (CLIP, ViT, DINOv2) as baselines.
+    \item Paper accepted at \textbf{ICLR 2027}.
+\resumeItemListEnd
+
+% INSIGHT Project
+\resumeProject
+  {INSIGHT: Smart Assistive Glass for Visually Impaired\projlinks{https://www.youtube.com/watch?v=iU_iTmCLjYo}{https://github.com/GuanyuXu04/Smart_Glass}}
+  {Aug 2025 -- Dec 2025}
+  {Project Lead $\cdot$ \href{https://www.eecs.umich.edu/courses/eecs473/overview.html}{EECS 473: Advanced Embedded Systems} (Capstone), University of Michigan}
+\vspace{1.6mm}
+\resumeItemListStart
+    \item Led a \textbf{6-person team} building offline AI smart glasses across hardware, firmware, and edge AI: a custom ESP32-S3 wearable running five FreeRTOS tasks streams audio and 30 fps video over Wi-Fi to a Jetson Orin Nano.
+    \item Co-designed the \textbf{4-layer PCB} integrating the ESP32-S3, camera, microphone array, audio codec, vibration motors, and battery charging, focusing on component placement, power distribution, and sensor/motor interfaces.
+    \item \textbf{Brought up and debugged the board}: traced a rev.~1 Wi-Fi brownout to the buck converter, replaced it with an LDO, and corrected footprint pin mappings, delivering a fully working rev.~2.
+    \item Built Jetson software modules in Python: TCP audio streaming, offline speech-to-text, intent classification, and a 4-bit quantized Moondream-2B VLM running within the \textbf{8 GB edge memory budget}.
+    \item Demonstrated the complete system live at the College of Engineering Design Expo.
+\resumeItemListEnd
+
+% LuminGrid Project
+\resumeProject
+    {Lumen Grid: Multi-Robot Competitive Parking Game\projlinks{https://www.youtube.com/watch?v=jwMOQGUDSMY}{https://github.com/XuGuaaaanyu/Lumen_Grid}}
+    {Feb 2025 -- Apr 2025}
+    {Project Lead $\cdot$ \href{https://www.eecs.umich.edu/courses/eecs373/index.html}{EECS 373: Introduction to Embedded Systems Design}, University of Michigan}
+\vspace{1.6mm}
+\resumeItemListStart
+    \item Built the full embedded stack of a 4-robot game on \textbf{three STM32 platforms}: handheld gesture controllers, Zumo robots, and an LED arena with overhead camera tracking, linked over Bluetooth.
+    \item Developed \textbf{bare-metal C/C++ firmware}: DMA-driven UART for Bluetooth, I2C IMU drivers, PWM motor control, ADC force sensing for emergency stop, and SPI control of the LED grid.
+    \item Implemented gyro-based \textbf{closed-loop PID} steering and tilt-to-drive control with haptic speed feedback.
+    \item Ported the \textbf{PixyCam camera library from Arduino to STM32} over UART for real-time robot localization.
 \resumeItemListEnd
 
 % % Growing Robot Project
@@ -293,73 +368,28 @@
 % \resumeItemListEnd
 \resumeSubHeadingListEnd
 
-\section{\textbf{Publications}}
-\begingroup\small
-\begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em, label={\textbf{[\arabic*]}]}]
-%\item[\textbf{[C.1]}] Your Name, et al. (Year). \href{https://doi.org/XX.XXXX/XXXXXXX.XXXX.XXXXXXX}{\textbf{Title of Conference Paper}}. In \textit{Name of Conference Proceedings}, pp. XX-XX. Publisher. Date, Location. DOI: XX.XXXX/XXXXXXX.XXXX.XXXXXXX
 
-%\item[\textbf{[S.1]}] Your Name, et al. (Year). \textbf{Title of Submitted Paper}. Manuscript submitted for publication in \textit{Journal Name}.
 
-\item[\textbf{[1]}] \textbf{\underline{Guanyu Xu}}, Jiaqi Wang, Dezhong Tong, and Xiaonan Huang, ``Highly Deformable Proprioceptive Membrane for Real-Time 3D Shape Reconstruction,'' \textit{arXiv preprint} \href{https://arxiv.org/abs/2601.13574}{arXiv:2601.13574}, 2026. 
 
-%\item[\textbf{[J.1]}] Author 1, Your Name, Author 3, et al. (Year). \href{https://doi.org/XX.XXXX/XXXXX.XXXX.XXXXXXX}{\textbf{Title of Journal Article}}. \textit{Journal Name}, Vol. XX, Issue X, pp. XXX-XXX. DOI: XX.XXXX/XXXXX.XXXX.XXXXXXX
-\end{enumerate}
-\endgroup
-
-\section{\textbf{Project Experience}}
-\resumeSubHeadingListStart
-% INSIGHT Project
-\resumeProject
-  {INSIGHT: Smart Assistive Glass for Visually Impaired\projlinks{https://www.youtube.com/watch?v=iU_iTmCLjYo}{https://github.com/GuanyuXu04/Smart_Glass}}
-  {Project Lead $\cdot$ \href{https://www.eecs.umich.edu/courses/eecs473/overview.html}{\underline{EECS 473: Advanced Embedded Systems}} (Capstone) Course Project}
-  {Aug 2025 -- Dec 2025}
-  {Instructor: Prof. Mark Brehob}
-\vspace{2mm}
-\resumeItemListStart
-    \item Led a 6-person team building \textbf{fully offline AI smart glasses}: an \textbf{ESP32-S3 wearable} streams audio and video over Wi-Fi to a \textbf{Jetson Orin Nano} running speech, vision, and navigation models.
-    \item Built the Jetson \textbf{voice-command pipeline}: streamed audio reception, \textbf{offline speech-to-text}, and \textbf{intent classification} routing requests to navigation or scene description.
-    \item Integrated a \textbf{quantized Moondream-2B VLM} for on-demand scene description within the \textbf{8 GB edge memory budget}, alongside \textbf{YOLOv11} obstacle detection driving \textbf{vibrotactile alerts}.
-    \item Co-designed the \textbf{4-layer custom PCB}; traced a Wi-Fi brownout in rev.~1 to the buck converter and fixed power delivery in rev.~2.
-    \item Demonstrated the complete system live at the \textbf{CoE Design Expo}.
-\resumeItemListEnd
-
-% LuminGrid Project
-% \resumeProject
-%     {Lumen Grid: Multi-Robot Competitive Parking Game\projlinks{https://www.youtube.com/watch?v=jwMOQGUDSMY}{https://github.com/XuGuaaaanyu/Lumen_Grid}}
-%     {Project Lead $\cdot$ \href{https://www.eecs.umich.edu/courses/eecs373/index.html}{\underline{EECS 373: Introduction to Embedded Systems Design}} Course Project}
-%     {Feb 2025 -- Apr 2025}
-%     {Instructor: Prof. Junyi Zhu}
-% \vspace{2mm}
-% \resumeItemListStart
-%     \item Built a \textbf{4-robot competitive game} from three \textbf{STM32} subsystems (gesture controller, Zumo robots, LED arena) linked over \textbf{Bluetooth, UART, SPI, and I2C}.
-%     \item Designed an \textbf{IMU gesture controller} mapping hand pitch/roll to speed and steering, with \textbf{haptic speed feedback} and an emergency stop.
-%     \item Implemented \textbf{vision-based multi-robot localization} by \textbf{porting the PixyCam library from Arduino to STM32}, tracking robots by color tags.
-%     \item Wrote the arena \textbf{game engine}: random spot generation, real-time occupancy checking, SPI LED control, and scoring.
-% \resumeItemListEnd
-\resumeSubHeadingListEnd
 
 \section{\textbf{Teaching \& Community Service Experience}}
-\vspace{-0.4mm}
-\resumeSubHeadingListStart
-  \resumeOneLine{Grader, EECS 370: Intro to Computer Organization, University of Michigan}{Sep 2025 -- Dec 2025}
-  \resumeOneLine{Volunteer, IEEE International Conference on Robotics and Automation, Atlanta}{May 2025}
-\resumeSubHeadingListEnd
+\resumeCompactListStart
+  \resumeDatedItem{\textbf{Grader}, EECS 370: Intro to Computer Organization, University of Michigan}{Sep 2025 -- Dec 2025}
+  \resumeDatedItem{\textbf{Volunteer}, IEEE International Conference on Robotics and Automation, Atlanta}{May 2025}
+\resumeCompactListEnd
 
 \section{\textbf{Honors \& Awards}}
-\vspace{-0.4mm}
-\resumeSubHeadingListStart
-  \resumeOneLine{University Honors \& Dean's List, University of Michigan}{Dec 2024 \& May 2025}
-  \resumeOneLine{Undergraduate Excellent Scholarship, Shanghai Jiao Tong University}{May 2023 \& Dec 2023 \& May 2024}
-\resumeSubHeadingListEnd
-
+\resumeCompactListStart
+  \resumeDatedItem{\textbf{University Honors \& Dean's List}, University of Michigan}{Dec 2024, May 2025}
+  \resumeDatedItem{\textbf{Undergraduate Excellent Scholarship}, Shanghai Jiao Tong University}{May 2023, Dec 2023, May 2024}
+\resumeCompactListEnd
 
 \section{\textbf{Skills}}
-\vspace{1.2mm}
-\resumeHeadingSkillStart
-  \resumeItem{Programming: }{C/C++, CUDA, Python, MATLAB, Bash.}
-  \resumeItem{Machine Learning: }{PyTorch; reinforcement learning (PPO), sim-to-real transfer, point-cloud learning; YOLO, VLM edge deployment.}
-  \resumeItem{Embedded Systems: }{STM32, ESP32; Raspberry Pi, Jetson Orin Nano; FreeRTOS.}
-  \resumeItem{Simulation: }{Isaac Sim, Isaac Lab, MuJoCo.}
-  \resumeItem{Hardware \& Tools: }{Altium Designer, EasyEDA, SolidWorks, AutoCAD; Git, SSH, CMake, Vim.}
-\resumeHeadingSkillEnd
+\resumeCompactListStart
+  \item \textbf{Programming:} C/C++, CUDA, Python, MATLAB, Bash.
+  \item \textbf{Machine Learning:} PyTorch; VLM fine-tuning (LoRA, SFT), reinforcement learning (PPO), sim-to-real transfer, point-cloud learning; YOLO, VLM edge deployment.
+  \item \textbf{Embedded Systems:} STM32, ESP32, Raspberry Pi, Jetson Orin Nano; FreeRTOS; UART, SPI, I2C, DMA, ADC.
+  \item \textbf{Simulation:} Isaac Sim, Isaac Lab, MuJoCo.
+  \item \textbf{Hardware \& Tools:} Altium Designer, EasyEDA, SolidWorks, AutoCAD; Git, SSH, CMake, Vim.
+\resumeCompactListEnd
 \end{document}

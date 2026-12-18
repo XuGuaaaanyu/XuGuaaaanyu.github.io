@@ -39,8 +39,8 @@ I'm broadly interested in **embodied intelligence and robotics**, with a focus o
   <li>
     <img class="education-logo education-logo--light" src="{{ '/images/education/penn.png' | relative_url }}" alt="University of Pennsylvania logo" width="72" height="72" loading="lazy">
     <img class="education-logo education-logo--dark" src="{{ '/images/education/penn-dark.png' | relative_url }}" alt="University of Pennsylvania logo" width="72" height="72" loading="lazy">
-    <div class="education-details"><div class="education-heading"><h3>University of Pennsylvania</h3><span class="education-period">2026–2028 · Expected</span></div>
-    <p>M.S.E. in Robotics</p></div>
+    <div class="education-details"><div class="education-heading"><h3>University of Pennsylvania</h3><span class="education-period">2026–present</span></div>
+    <p>M.S.E. in Robotics (Expected)</p></div>
   </li>
   <li>
     <img class="education-logo" src="{{ '/images/education/michigan.svg' | relative_url }}" alt="University of Michigan logo" width="72" height="72" loading="lazy">

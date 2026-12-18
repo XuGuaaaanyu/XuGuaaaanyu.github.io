@@ -6,7 +6,7 @@ date: 2026-09-25
 homepage: false
 link: "https://sson.aisexam.com/"
 excerpt: 'Three images agree on one unchanged 3D scene. A fourth does not. Can a vision-language model find it and explain why?'
-venue: 'ICLR 2027 (under review)'
+venue: 'ICLR 2027'
 header:
   teaser: /images/sson/teaser.mp4
 authors: ["Huizi Cao", "Guanyu Xu", "Zhixuan Liang", "Ming Yin", "Jiuxiang Gu", "Manling Li", "Mengdi Wang", "Shilong Liu"]
@@ -23,7 +23,4 @@ links:
   - label: Checkpoints
     icon: "fas fa-download"
     url: "https://huggingface.co/HuiziCao/SSoN-Qwen2.5-VL-7B-LoRA"
-  - label: Video
-    icon: "fas fa-video"
-    url: "https://sson.aisexam.com/assets/SSoN_video.mp4"
 ---
