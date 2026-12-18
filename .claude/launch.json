@@ -6,6 +6,12 @@
       "runtimeExecutable": "C:\\Ruby33-x64\\bin\\bundle.bat",
       "runtimeArgs": ["exec", "jekyll", "serve", "--livereload", "--livereload-port", "35730","--destination", "C:/Users/Guanyu Xu/AppData/Local/Temp/jekyll_preview", "--port", "4010"],
       "port": 4010
+    },
+    {
+      "name": "jekyll-linux",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "export PATH=$HOME/miniconda3/envs/jekyll/bin:$PATH BUNDLE_PATH=$HOME/miniconda3/envs/jekyll/bundle && exec bundle exec jekyll serve --livereload --livereload-port 35730 --destination $HOME/.cache/jekyll_preview --port 4010"],
+      "port": 4010
     }
   ]
 }
