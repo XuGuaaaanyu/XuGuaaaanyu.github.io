@@ -191,7 +191,6 @@
     {\small%
     \newcommand{\contactsep}{\hspace{0.9em}}%
     \mbox{\contacticon{1}Philadelphia, PA}\contactsep
-    \mbox{\contacticon{2}+1-734-330-1367}\contactsep
     \mbox{\contacticon{3}\href{mailto:xuguanyu@engineering.upenn.edu}{xuguanyu@engineering.upenn.edu}}\contactsep
     \mbox{\contacticon{4}\href{https://www.linkedin.com/in/guanyu-xu-7aa7b932a/}{LinkedIn}}\contactsep
     \mbox{\contacticon{5}\href{https://xuguaaaanyu.github.io/}{Homepage}}\contactsep
@@ -290,7 +289,7 @@
 \resumeItemListStart
     \item \textbf{Led the project end to end}, from sensor design and firmware to data collection and real-time inference at 90 Hz.
     \item Designed and fabricated a stretchable optical-waveguide membrane with embedded LEDs, photodiodes, and liquid-metal interconnects that reconstructs its own 3D shape without line of sight.
-    \item Built and trained an end-to-end reconstruction model in \textbf{PyTorch}, including a PointNet autoencoder that learns a shape prior and an MLP that maps 150-D sparse optical signals to dense 3D point clouds.
+    \item Built and trained a two-stage reconstruction model in \textbf{PyTorch}, including a PointNet autoencoder that learns a shape prior and an MLP that maps 150-D sparse optical signals to dense 3D point clouds.
     \item Automated a RealSense depth-camera pipeline, collecting a \textbf{340k+} sensor-point-cloud paired dataset.
     \item Wrote \textbf{STM32 firmware} for time-multiplexed LED scanning and photodiode sampling; designed flexible PCBs.
     \item Achieved \textbf{1.58 mm} error at 25 mm indentation (1.88 mm, unseen indenter) and 1.56 mm Chamfer at 75\% strain.
@@ -300,6 +299,19 @@
 
 \section{\textbf{Projects}}
 \resumeSubHeadingListStart
+
+% World Model Project
+\resumeProject
+    {Dexterous Stacking with a Latent World Model\projlinks[]{}{https://github.com/GuanyuXu04/cis6280-final-project}}
+    {Nov 2026 -- Dec 2026}
+    {Individual Project $\cdot$ CIS 6280: World Models, University of Pennsylvania}
+\vspace{1.6mm}
+\resumeItemListStart
+    \item Built a vision-only agent that stacks boxes with a simulated 22-joint dexterous hand, planning in the latent space of a \textbf{JEPA world model} by ranking 16 sampled action sequences every 0.5 s.
+    \item Trained a \textbf{goal-conditioned diffusion policy} with hindsight relabeling, raising the mean from 1.91 to 3.04 boxes.
+    \item Fine-tuned a \textbf{ViT encoder} with a transformer decoder to estimate scene state from camera images, replacing scripted subgoals with subgoals regenerated in closed loop, so the agent can recover from failures.
+    \item Applied DAgger on 1,000 self-collected rollouts; the final agent stacks \textbf{3.17 boxes vs.\ 1.41} for the baseline.
+\resumeItemListEnd
 
 % SSoN Benchmark Project
 \resumeProject
@@ -322,10 +334,8 @@
 \vspace{1.6mm}
 \resumeItemListStart
     \item Led a \textbf{6-person team} building offline AI smart glasses across hardware, firmware, and edge AI: a custom ESP32-S3 wearable running five FreeRTOS tasks streams audio and 30 fps video over Wi-Fi to a Jetson Orin Nano.
-    \item Co-designed the \textbf{4-layer PCB} integrating the ESP32-S3, camera, microphone array, audio codec, vibration motors, and battery charging, focusing on component placement, power distribution, and sensor/motor interfaces.
-    \item \textbf{Brought up and debugged the board}: traced a rev.~1 Wi-Fi brownout to the buck converter, replaced it with an LDO, and corrected footprint pin mappings, delivering a fully working rev.~2.
-    \item Built Jetson software modules in Python: TCP audio streaming, offline speech-to-text, intent classification, and a 4-bit quantized Moondream-2B VLM running within the \textbf{8 GB edge memory budget}.
-    \item Demonstrated the complete system live at the College of Engineering Design Expo.
+    \item Designed a \textbf{4-layer PCB} integrating the ESP32, camera, microphone, audio codec, and battery charging.
+    \item Built Jetson software modules in Python, including TCP audio streaming, offline navigation routing, and a VLM running within the \textbf{8 GB edge memory budget}.
 \resumeItemListEnd
 
 % LuminGrid Project
@@ -335,7 +345,7 @@
     {Project Lead $\cdot$ \href{https://www.eecs.umich.edu/courses/eecs373/index.html}{EECS 373: Introduction to Embedded Systems Design}, University of Michigan}
 \vspace{1.6mm}
 \resumeItemListStart
-    \item Built the full embedded stack of a 4-robot game on \textbf{three STM32 platforms}: handheld gesture controllers, Zumo robots, and an LED arena with overhead camera tracking, linked over Bluetooth.
+    \item Built the full embedded stack of a 4-robot game on \textbf{three STM32 platforms}.
     \item Developed \textbf{bare-metal C/C++ firmware}: DMA-driven UART for Bluetooth, I2C IMU drivers, PWM motor control, ADC force sensing for emergency stop, and SPI control of the LED grid.
     \item Implemented gyro-based \textbf{closed-loop PID} steering and tilt-to-drive control with haptic speed feedback.
     \item Ported the \textbf{PixyCam camera library from Arduino to STM32} over UART for real-time robot localization.
@@ -387,9 +397,9 @@
 \section{\textbf{Skills}}
 \resumeCompactListStart
   \item \textbf{Programming:} C/C++, CUDA, Python, MATLAB, Bash.
-  \item \textbf{Machine Learning:} PyTorch; VLM fine-tuning (LoRA, SFT), reinforcement learning (PPO), sim-to-real transfer, point-cloud learning; YOLO, VLM edge deployment.
+  \item \textbf{Machine Learning:} PyTorch; VLM fine-tuning (LoRA, SFT), world models (JEPA), diffusion policy, imitation learning, reinforcement learning (PPO), sim-to-real transfer, point-cloud learning; YOLO, VLM edge deployment.
   \item \textbf{Embedded Systems:} STM32, ESP32, Raspberry Pi, Jetson Orin Nano; FreeRTOS; UART, SPI, I2C, DMA, ADC.
-  \item \textbf{Simulation:} Isaac Sim, Isaac Lab, MuJoCo.
-  \item \textbf{Hardware \& Tools:} Altium Designer, EasyEDA, SolidWorks, AutoCAD; Git, SSH, CMake, Vim.
+  \item \textbf{Robotics \& Simulation:} ROS 2, MPC, MPPI; Isaac Sim, Isaac Lab, MuJoCo.
+  \item \textbf{Hardware \& Tools:} Altium Designer, EasyEDA, SolidWorks, AutoCAD; Linux, Docker, Git, SSH, CMake, Vim.
 \resumeCompactListEnd
 \end{document}

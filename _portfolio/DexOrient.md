@@ -1,5 +1,6 @@
 ---
 title: "Dexterous In-Hand Object Reorientation"
+published: false  # moved to _research/DexOrient.md
 date: 2026-09-15
 homepage: true
 # link: "https://dexorient.github.io/"
