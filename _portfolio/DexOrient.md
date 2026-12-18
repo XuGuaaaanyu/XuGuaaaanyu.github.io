@@ -1,7 +1,7 @@
 ---
 title: "Dexterous In-Hand Object Reorientation"
 date: 2026-09-15
-homepage: false
+homepage: true
 # link: "https://dexorient.github.io/"
 excerpt: 'A proprioceptive framework for precise, command-guided reorientation of objects in a dexterous hand.'
 venue: "ME4500J: Design and Manufacturing, III (SJTU)"
